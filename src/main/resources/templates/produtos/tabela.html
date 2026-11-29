@@ -21,12 +21,14 @@
                 <td class="py-3 px-6 text-right font-semibold text-green-600" th:text="${'R$ ' + #numbers.formatDecimal(prod.precoAtual, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
                 <td class="py-3 px-6 text-center font-medium" th:text="${prod.quantidadeEstoque != null ? prod.quantidadeEstoque : 0}">0</td>
                 <td class="py-3 px-6 text-center space-x-2">
-                    <a th:href="@{/produtos/editar/{id}(id=${prod.id})}" class="bg-yellow-500 hover:bg-yellow-600 text-white text-xs px-3 py-1 rounded">Editar</a>
+                    <a th:href="@{/produtos/editar/{id}(id=${prod.id})}" class="bg-yellow-500 hover:bg-yellow-600 text-white text-xs px-3 py-1 rounded"
+                    sec:authorize="hasRole('ADMIN')">Editar</a>
                     <button th:attr="hx-delete=@{/produtos/deletar/{id}(id=${prod.id}, busca=${busca}, pagina=${produtos.number})}"
                             hx-target="#area-tabela"
                             hx-swap="outerHTML"
                             onclick="return confirm('Tem certeza que deseja excluir este produto?')"
-                            class="bg-red-500 hover:bg-red-600 text-white text-xs px-3 py-1 rounded">
+                            class="bg-red-500 hover:bg-red-600 text-white text-xs px-3 py-1 rounded"
+                            sec:authorize="hasRole('ADMIN')">
                         Excluir
                     </button>
                 </td>
