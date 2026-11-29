@@ -1,5 +1,6 @@
 package com.AjudaAqui.trabalhoFinalDAW.repository;
 
+import com.AjudaAqui.trabalhoFinalDAW.model.Papel;
 import com.AjudaAqui.trabalhoFinalDAW.model.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -9,4 +10,5 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     Optional<Usuario> findByLogin(String login);
     boolean existsByLogin(String login);
     boolean existsByLoginAndIdNot(String login, Long id);
+    long countByPapelAndAtivoTrueAndIdNot(Papel papel, Long id);
 }

@@ -1,5 +1,6 @@
 package com.AjudaAqui.trabalhoFinalDAW.service;
 
+import com.AjudaAqui.trabalhoFinalDAW.model.Papel;
 import com.AjudaAqui.trabalhoFinalDAW.model.Usuario;
 import com.AjudaAqui.trabalhoFinalDAW.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
@@ -40,6 +41,17 @@ public class UsuarioService {
                 throw new IllegalArgumentException("Já existe outro usuário com este login.");
             }
             Usuario existente = buscarPorId(usuario.getId());
+
+            boolean eraAdminAtivo = existente.getPapel() == Papel.ADMIN && existente.isAtivo();
+            boolean continuaraAdminAtivo = usuario.getPapel() == Papel.ADMIN && usuario.isAtivo();
+
+            if (eraAdminAtivo && !continuaraAdminAtivo) {
+                long outrosAdminsAtivos = usuarioRepository.countByPapelAndAtivoTrueAndIdNot(Papel.ADMIN, usuario.getId());
+                if (outrosAdminsAtivos == 0) {
+                    throw new IllegalArgumentException("Operação bloqueada: o sistema precisa ter pelo menos 1 administrador ativo.");
+                }
+            }
+
             if (usuario.getSenha() == null || usuario.getSenha().isBlank()) {
                 usuario.setSenha(existente.getSenha());
             } else {
@@ -54,6 +66,12 @@ public class UsuarioService {
         Usuario usuario = buscarPorId(id);
         if (usuario.getLogin().equals(loginLogado)) {
             throw new IllegalArgumentException("Você não pode excluir o próprio usuário logado.");
+        }
+        if (usuario.getPapel() == Papel.ADMIN && usuario.isAtivo()) {
+            long outrosAdminsAtivos = usuarioRepository.countByPapelAndAtivoTrueAndIdNot(Papel.ADMIN, id);
+            if (outrosAdminsAtivos == 0) {
+                throw new IllegalArgumentException("Operação bloqueada: não é possível excluir o único administrador ativo.");
+            }
         }
         usuarioRepository.delete(usuario);
     }
