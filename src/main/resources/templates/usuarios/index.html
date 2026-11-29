@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuários - AjudaAqui</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div th:replace="~{navbar :: navbar}"></div>
+
+<main class="max-w-6xl mx-auto px-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">👤 Gerenciamento de Usuários</h1>
+        <a th:href="@{/usuarios/novo}"
+           class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2 rounded-lg shadow transition-colors">
+            + Novo Usuário
+        </a>
+    </div>
+
+    <div th:if="${mensagemSucesso}"
+         class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+        <span th:text="${mensagemSucesso}"></span>
+    </div>
+
+    <div th:replace="~{usuarios/tabela :: tabela}"></div>
+</main>
+</body>
+</html>
