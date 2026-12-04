@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="subreport_itens"
+              pageWidth="535" pageHeight="842"
+              columnWidth="535" leftMargin="0" rightMargin="0"
+              topMargin="0" bottomMargin="0">
+
+    <field name="nomeProduto" class="java.lang.String"/>
+    <field name="quantidade" class="java.lang.Integer"/>
+    <field name="precoUnitario" class="java.math.BigDecimal"/>
+    <field name="subtotal" class="java.math.BigDecimal"/>
+
+    <columnHeader>
+        <band height="20">
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="0" width="265" height="20" backcolor="#F1F5F9"/>
+                <box leftPadding="6" rightPadding="4">
+                    <bottomPen lineWidth="0.75" lineColor="#CBD5E1"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Produto / Serviço]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="265" y="0" width="70" height="20" backcolor="#F1F5F9"/>
+                <box leftPadding="4" rightPadding="6">
+                    <bottomPen lineWidth="0.75" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Qtd.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="335" y="0" width="100" height="20" backcolor="#F1F5F9"/>
+                <box leftPadding="4" rightPadding="6">
+                    <bottomPen lineWidth="0.75" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Preço Unit.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="435" y="0" width="100" height="20" backcolor="#F1F5F9"/>
+                <box leftPadding="4" rightPadding="6">
+                    <bottomPen lineWidth="0.75" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Subtotal]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="18" splitType="Stretch">
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="265" height="18"/>
+                <box leftPadding="6" rightPadding="4">
+                    <bottomPen lineWidth="0.5" lineColor="#E2E8F0"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{nomeProduto}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="265" y="0" width="70" height="18"/>
+                <box leftPadding="4" rightPadding="6">
+                    <bottomPen lineWidth="0.5" lineColor="#E2E8F0"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{quantidade}]]></textFieldExpression>
+            </textField>
+            <textField pattern="R$ #,##0.00" isBlankWhenNull="true">
+                <reportElement x="335" y="0" width="100" height="18"/>
+                <box leftPadding="4" rightPadding="6">
+                    <bottomPen lineWidth="0.5" lineColor="#E2E8F0"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{precoUnitario}]]></textFieldExpression>
+            </textField>
+            <textField pattern="R$ #,##0.00" isBlankWhenNull="true">
+                <reportElement x="435" y="0" width="100" height="18"/>
+                <box leftPadding="4" rightPadding="6">
+                    <bottomPen lineWidth="0.5" lineColor="#E2E8F0"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="DejaVu Sans" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+</jasperReport>
